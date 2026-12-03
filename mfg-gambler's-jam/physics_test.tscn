@@ -20,3 +20,6 @@ shape = SubResource("CircleShape2D_6gei2")
 position = Vector2(232, 299.5)
 rotation = 0.58119464
 shape = SubResource("RectangleShape2D_6gei2")
+
+[node name="Line2D" type="Line2D" parent="." unique_id=1462698941]
+closed = true
