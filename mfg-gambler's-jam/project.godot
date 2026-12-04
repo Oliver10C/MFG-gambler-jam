@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="MFG gambler's jam"
-run/main_scene="res://physics_test.tscn"
+run/main_scene="uid://naka30iah322"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

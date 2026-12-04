@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://naka30iah322"]
 
+[ext_resource type="PackedScene" uid="uid://d0an7dgld0rwf" path="res://player.tscn" id="1_v25gn"]
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_6gei2"]
 radius = 32.01562
 
@@ -22,4 +24,9 @@ rotation = 0.58119464
 shape = SubResource("RectangleShape2D_6gei2")
 
 [node name="Line2D" type="Line2D" parent="." unique_id=1462698941]
+position = Vector2(68, -68)
+points = PackedVector2Array(-74, 57, 45, 584, 399, 627, 952, 451, 504, 546, 700, 478, 966, 433, 823, 279, 858, 223, 644, 228, 681, 247, 838, 157, 523, 206, 397, 172, 335, 156, 248, 130, 723, 412)
 closed = true
+
+[node name="player" parent="." unique_id=783767456 instance=ExtResource("1_v25gn")]
+position = Vector2(442, 71)
