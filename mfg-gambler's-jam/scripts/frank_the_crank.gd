@@ -3,9 +3,13 @@ extends CharacterBody2D
 
 const SPEED = 300.0
 const JUMP_VELOCITY = -700.0
-
+var stop_movement = false
 
 func _physics_process(delta: float) -> void:
+	print(global_position.y)
+	if stop_movement == true:
+		set_physics_process(false)
+	
 	var direction := Input.get_axis("move_left", "move_right")
 	# Add the gravity.
 	if not is_on_floor():
@@ -36,3 +40,13 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
 	move_and_slide()
+
+func die():
+	stop_movement = true
+	velocity = Vector2(0,0)
+	var tween = create_tween()
+	var tween2 = create_tween()
+	tween.tween_property(self, "rotation_degrees", -90, 2)
+	tween2.tween_property(self, "global_position:y", global_position.y+80, 2)
+	await tween2.finished
+	get_tree().reload_current_scene()

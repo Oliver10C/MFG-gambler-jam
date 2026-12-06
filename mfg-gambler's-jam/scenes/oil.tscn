@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://ursosgu6ssak"]
+
+[ext_resource type="Script" uid="uid://dxlbq287hvauk" path="res://scripts/oil.gd" id="1_vcmh2"]
+[ext_resource type="Texture2D" uid="uid://c1vpilmy1cwbs" path="res://sprites/oil.png" id="2_3hyjc"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mss81"]
+atlas = ExtResource("2_3hyjc")
+region = Rect2(0, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oll5m"]
+atlas = ExtResource("2_3hyjc")
+region = Rect2(50, 0, 50, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dcxud"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mss81")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oll5m")
+}],
+"loop": 1,
+"name": &"bubble",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_mb1uh"]
+size = Vector2(50, 44)
+
+[node name="oil" type="Area2D" unique_id=1496518266]
+z_index = 1
+scale = Vector2(2, 2)
+script = ExtResource("1_vcmh2")
+
+[node name="anim" type="AnimatedSprite2D" parent="." unique_id=749636273]
+sprite_frames = SubResource("SpriteFrames_dcxud")
+animation = &"bubble"
+frame_progress = 0.43160552
+
+[node name="hitbox" type="CollisionShape2D" parent="." unique_id=238771681]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_mb1uh")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -22,7 +22,6 @@ height = 63.0
 radius = 29.038767
 
 [node name="frank_the_crank" type="CharacterBody2D" unique_id=2045784262]
-scale = Vector2(2, 2)
 script = ExtResource("1_t8ech")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=630128057]
