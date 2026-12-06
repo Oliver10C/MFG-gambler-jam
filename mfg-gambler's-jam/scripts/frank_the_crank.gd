@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 
 const SPEED = 300.0
-const JUMP_VELOCITY = -1000.0
+const JUMP_VELOCITY = -700.0
 
 
 func _physics_process(delta: float) -> void:
@@ -20,7 +20,7 @@ func _physics_process(delta: float) -> void:
 			rotation_degrees += 3
 		else:
 			if Input.is_action_pressed("pause") == false:
-				velocity.x = 1 * SPEED
+				velocity.x = -1 * SPEED
 			rotation_degrees += -3
 		
 	# Handle jump.

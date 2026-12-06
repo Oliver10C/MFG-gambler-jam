@@ -1,17 +1,19 @@
 [gd_scene format=3 uid="uid://c5wb4g5wonjur"]
 
-[ext_resource type="PackedScene" uid="uid://bvxco5sje3trn" path="res://scenes/frank_the_crank.tscn" id="1_3hls8"]
+[ext_resource type="PackedScene" uid="uid://bvxco5sje3trn" path="res://scenes/frank_the_crank.tscn" id="1_014kd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dcxud"]
 size = Vector2(1388, 94)
 
 [node name="level_1" type="Node2D" unique_id=178905378]
 
-[node name="frank_the_crank" parent="." unique_id=2045784262 instance=ExtResource("1_3hls8")]
+[node name="frank_the_crank" parent="." unique_id=2045784262 instance=ExtResource("1_014kd")]
 position = Vector2(100, 80)
+
+[node name="Camera2D" type="Camera2D" parent="frank_the_crank" unique_id=962747441]
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=162644491]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=910070500]
-position = Vector2(633, 671)
+position = Vector2(611, 636)
 shape = SubResource("RectangleShape2D_dcxud")
