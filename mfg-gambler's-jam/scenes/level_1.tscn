@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c5wb4g5wonjur"]
 
-[ext_resource type="PackedScene" uid="uid://bvxco5sje3trn" path="res://frank_the_crank.tscn" id="1_3hls8"]
+[ext_resource type="PackedScene" uid="uid://bvxco5sje3trn" path="res://scenes/frank_the_crank.tscn" id="1_3hls8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dcxud"]
 size = Vector2(1388, 94)

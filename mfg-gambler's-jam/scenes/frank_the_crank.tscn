@@ -1,13 +1,13 @@
 [gd_scene format=3 uid="uid://bvxco5sje3trn"]
 
-[ext_resource type="Script" uid="uid://np7wcp08upvw" path="res://frank_the_crank.gd" id="1_t8ech"]
+[ext_resource type="Script" uid="uid://np7wcp08upvw" path="res://scripts/frank_the_crank.gd" id="1_t8ech"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jxb2u"]
 radius = 6.9999995
 height = 63.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dcxud"]
-radius = 35.014282
+radius = 29.038767
 
 [node name="frank_the_crank" type="CharacterBody2D" unique_id=2045784262]
 scale = Vector2(2, 2)
