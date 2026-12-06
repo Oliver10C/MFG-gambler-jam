@@ -1,6 +1,18 @@
 [gd_scene format=3 uid="uid://bvxco5sje3trn"]
 
 [ext_resource type="Script" uid="uid://np7wcp08upvw" path="res://scripts/frank_the_crank.gd" id="1_t8ech"]
+[ext_resource type="Texture2D" uid="uid://c2ak1uf1s3lwk" path="res://sprites/CIRCLE  BALL.png" id="2_pe8rc"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dcxud"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_pe8rc")
+}],
+"loop": 1,
+"name": &"normal",
+"speed": 5.0
+}]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jxb2u"]
 radius = 6.9999995
@@ -12,6 +24,12 @@ radius = 29.038767
 [node name="frank_the_crank" type="CharacterBody2D" unique_id=2045784262]
 scale = Vector2(2, 2)
 script = ExtResource("1_t8ech")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=630128057]
+position = Vector2(19, -20.5)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_dcxud")
+animation = &"normal"
 
 [node name="handle" type="CollisionShape2D" parent="." unique_id=105140034]
 position = Vector2(31.5, 0)

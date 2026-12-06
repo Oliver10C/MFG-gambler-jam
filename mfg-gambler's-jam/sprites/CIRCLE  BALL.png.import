@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2ak1uf1s3lwk"
-path="res://.godot/imported/CIRCLE  BALL.png-65f65b8cf656f7954153015a37fa01c3.ctex"
+path="res://.godot/imported/CIRCLE  BALL.png-4d4c26aefda6a764090da63f6c288f2b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://scenes/CIRCLE  BALL.png"
-dest_files=["res://.godot/imported/CIRCLE  BALL.png-65f65b8cf656f7954153015a37fa01c3.ctex"]
+source_file="res://sprites/CIRCLE  BALL.png"
+dest_files=["res://.godot/imported/CIRCLE  BALL.png-4d4c26aefda6a764090da63f6c288f2b.ctex"]
 
 [params]
 
