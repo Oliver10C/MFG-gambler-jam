@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://bvxco5sje3trn"]
+
+[ext_resource type="Script" uid="uid://np7wcp08upvw" path="res://frank_the_crank.gd" id="1_t8ech"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jxb2u"]
+radius = 6.9999995
+height = 63.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dcxud"]
+radius = 35.014282
+
+[node name="frank_the_crank" type="CharacterBody2D" unique_id=2045784262]
+scale = Vector2(2, 2)
+script = ExtResource("1_t8ech")
+
+[node name="handle" type="CollisionShape2D" parent="." unique_id=105140034]
+position = Vector2(31.5, 0)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_jxb2u")
+
+[node name="gear" type="CollisionShape2D" parent="." unique_id=1880990081]
+shape = SubResource("CircleShape2D_dcxud")
