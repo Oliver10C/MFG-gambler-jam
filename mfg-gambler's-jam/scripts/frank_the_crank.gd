@@ -41,7 +41,7 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
-func die():
+func die_oil():
 	stop_movement = true
 	velocity = Vector2(0,0)
 	var tween = create_tween()
@@ -50,3 +50,12 @@ func die():
 	tween2.tween_property(self, "global_position:y", global_position.y+80, 2)
 	await tween2.finished
 	get_tree().reload_current_scene()
+
+func die_saw():
+	stop_movement = true
+	velocity = Vector2(0,0)
+	var tween = create_tween()
+	tween.tween_property($anim,"position", Vector2(randf_range(-3000,3000),randf_range(-3000,3000)),1.5)
+	await tween.finished
+	get_tree().reload_current_scene()
+	
