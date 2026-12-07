@@ -1,3 +1,4 @@
+class_name player
 extends CharacterBody2D
 
 
@@ -6,7 +7,6 @@ const JUMP_VELOCITY = -700.0
 var stop_movement = false
 
 func _physics_process(delta: float) -> void:
-	print(global_position.y)
 	if stop_movement == true:
 		set_physics_process(false)
 	
