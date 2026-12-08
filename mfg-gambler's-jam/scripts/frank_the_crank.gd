@@ -7,6 +7,7 @@ const JUMP_VELOCITY = -700.0
 var stop_movement = false
 
 func _physics_process(delta: float) -> void:
+	print(get_parent().name.to_int() +1 )
 	if stop_movement == true:
 		set_physics_process(false)
 	
