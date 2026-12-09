@@ -24,7 +24,7 @@ radius = 29.038767
 [node name="frank_the_crank" type="CharacterBody2D" unique_id=2045784262]
 script = ExtResource("1_t8ech")
 
-[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=630128057]
+[node name="anim" type="AnimatedSprite2D" parent="." unique_id=630128057]
 position = Vector2(19, -20.5)
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_dcxud")

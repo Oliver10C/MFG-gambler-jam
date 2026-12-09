@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://c5w8psl5btxjh"]
+
+[ext_resource type="Texture2D" uid="uid://bnyawauiwlf3u" path="res://sprites/sawblade.png" id="1_k45r4"]
+[ext_resource type="Script" uid="uid://bx87m6hmbamy0" path="res://scripts/saw.gd" id="1_kprxg"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_6gei2"]
+radius = 45.510986
+
+[node name="saw" type="Area2D" unique_id=802881248]
+scale = Vector2(2, 2)
+script = ExtResource("1_kprxg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1512988989]
+position = Vector2(75, 75)
+shape = SubResource("CircleShape2D_6gei2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1708004024]
+z_index = -1
+position = Vector2(75, 75)
+texture = ExtResource("1_k45r4")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
