@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cl8xekfmccvs0"]
+
+[ext_resource type="PackedScene" uid="uid://cenl04vasvioy" path="res://scenes/tiles.tscn" id="1_h23n6"]
+[ext_resource type="PackedScene" uid="uid://bvxco5sje3trn" path="res://scenes/frank_the_crank.tscn" id="2_uwxec"]
+
+[node name="level_3" type="Node2D" unique_id=1798845387]
+
+[node name="tiles" parent="." unique_id=95918254 instance=ExtResource("1_h23n6")]
+
+[node name="frank_the_crank" parent="." unique_id=2045784262 instance=ExtResource("2_uwxec")]
+position = Vector2(50, 550)
+
+[node name="Camera2D" type="Camera2D" parent="frank_the_crank" unique_id=1111890820]
