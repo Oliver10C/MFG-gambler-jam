@@ -5,6 +5,37 @@
 [ext_resource type="PackedScene" uid="uid://ursosgu6ssak" path="res://scenes/oil.tscn" id="3_pbc48"]
 [ext_resource type="PackedScene" uid="uid://c5w8psl5btxjh" path="res://scenes/saw.tscn" id="4_eqxsl"]
 [ext_resource type="PackedScene" uid="uid://bv5c4qakttbe6" path="res://scenes/exit_door.tscn" id="5_b4j7a"]
+[ext_resource type="Texture2D" uid="uid://dqqs654qwh56g" path="res://sprites/button.png" id="6_wo48x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6gei2"]
+size = Vector2(80, 80)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y0kc7"]
+atlas = ExtResource("6_wo48x")
+region = Rect2(50, 0, 50, 50)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ne2mo"]
+atlas = ExtResource("6_wo48x")
+region = Rect2(0, 0, 50, 50)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_6gei2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y0kc7")
+}],
+"loop": 1,
+"name": &"down",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ne2mo")
+}],
+"loop": 1,
+"name": &"up",
+"speed": 5.0
+}]
 
 [node name="level_2" type="Node2D" unique_id=2054481967]
 
@@ -135,3 +166,13 @@ position = Vector2(1650, 5950)
 
 [node name="exit_door" parent="." unique_id=608242072 instance=ExtResource("5_b4j7a")]
 position = Vector2(3050, 5550)
+
+[node name="button" type="Area2D" parent="." unique_id=460398904]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="button" unique_id=885599444]
+position = Vector2(5750, 2550)
+shape = SubResource("RectangleShape2D_6gei2")
+
+[node name="anim" type="AnimatedSprite2D" parent="button" unique_id=85067631]
+sprite_frames = SubResource("SpriteFrames_6gei2")
+animation = &"up"
