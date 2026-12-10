@@ -13,6 +13,8 @@ func _process(delta: float) -> void:
 	elif buttons == 2:
 		$door/anim.play("two_button")
 
+
+
 func _on_button_body_entered(body: Node2D) -> void:
 	if body is player:
 		buttons += 1
@@ -24,3 +26,11 @@ func _on_button_2_body_entered(body: Node2D) -> void:
 		buttons += 1
 		$button2/anim.play("down")
 		$button2.monitorable = false
+
+
+func _on_door_opened_body_entered(body: Node2D) -> void:
+	if body is player and buttons == 2:
+		buttons = 3
+		$door/anim.play("break")
+		await $door/anim.animation_finished
+		$door/CollisionShape2D.set_deferred("disabled", true)
