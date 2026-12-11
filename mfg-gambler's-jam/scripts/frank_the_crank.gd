@@ -68,15 +68,19 @@ func sticky_mode(delta: float):
 		PhysicsServer2D.area_set_param(get_viewport().find_world_2d().space, PhysicsServer2D.AREA_PARAM_GRAVITY, -980)
 	elif is_on_wall():
 		if get_wall_normal() == Vector2(1,0):
-			
-
+			PhysicsServer2D.area_set_param(get_viewport().find_world_2d().space, PhysicsServer2D.AREA_PARAM_GRAVITY, 980)
+			PhysicsServer2D.area_set_param(get_viewport().find_world_2d().space, PhysicsServer2D.AREA_PARAM_GRAVITY_VECTOR, Vector2.LEFT)
+		elif get_wall_normal() == Vector2(1,0):
+			PhysicsServer2D.area_set_param(get_viewport().find_world_2d().space, PhysicsServer2D.AREA_PARAM_GRAVITY, -980)
+			PhysicsServer2D.area_set_param(get_viewport().find_world_2d().space, PhysicsServer2D.AREA_PARAM_GRAVITY_VECTOR, Vector2.RIGHT)
 	if Input.is_action_just_pressed("jump") and is_on_floor() or is_on_ceiling() or is_on_wall():
 	
 		velocity.y = JUMP_VELOCITY
 	if direction:
 		pass
 	else:
-		pass
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity.y = move_toward(velocity.y, 0, SPEED)
 	move_and_slide()
 
 
