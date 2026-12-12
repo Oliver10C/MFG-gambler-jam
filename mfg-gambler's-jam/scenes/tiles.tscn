@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://cenl04vasvioy"]
 
 [ext_resource type="Texture2D" uid="uid://dmkbncaeypjny" path="res://sprites/tiles.png" id="1_1g8qg"]
-[ext_resource type="Script" uid="uid://xkr0i06sbnb4" path="res://scenes/tiles.gd" id="2_od8sr"]
+[ext_resource type="Script" uid="uid://xkr0i06sbnb4" path="res://scripts/tiles.gd" id="2_od8sr"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_od8sr"]
 texture = ExtResource("1_1g8qg")
@@ -48,4 +48,5 @@ sources/0 = SubResource("TileSetAtlasSource_od8sr")
 [node name="tiles" type="TileMapLayer" unique_id=95918254]
 scale = Vector2(2, 2)
 tile_set = SubResource("TileSet_dcxud")
+physics_quadrant_size = 1
 script = ExtResource("2_od8sr")

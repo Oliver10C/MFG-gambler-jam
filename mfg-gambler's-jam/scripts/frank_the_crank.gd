@@ -12,6 +12,9 @@ var last_normal := Vector2.UP
 var stick_grace_timer: float = 0.0
 var pause_dropping: bool = false
 var grappling = false
+var grapple_location: Vector2 = Vector2(0,0)
+var has_grapple_target: bool = false
+var grapple_speed = 800
 
 func _physics_process(delta: float) -> void:
 	if stop_movement == true:
@@ -143,28 +146,45 @@ func grapple_mode(delta: float):
 	# Add the gravity.
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+	if grappling == true:
+		var grap_direction: Vector2 = global_position.direction_to(grapple_location)
+		velocity = grap_direction * grapple_speed
+		move_and_slide()
+		
+		# Stop grappling once you collide with the tile (or get close enough)
 		
 	if Input.is_action_pressed("pause"):
 		velocity.x = 0
-		$grapple/grapple_hook/grapple_box.shape.size.x += 16
-		$grapple/grapple_hook/grapple_box.position.x += 8
+		
+	if Input.is_action_pressed("jump"):
+		$grapple/grapple_hook.monitoring = true
+		velocity.x = 0
+		if not $grapple/grapple_hook.get_overlapping_bodies().any(func(body): return body is TileMapLayer):
+			$grapple/grapple_hook/grapple_box.shape.size.x += 32
+			$grapple/grapple_hook/grapple_box.position.x += 16
+			$grapple/grapple_hook/grapple.size.x += 32
+			
+	else:
+		$grapple/grapple_hook/grapple_box.shape.size.x = 0
+		$grapple/grapple_hook/grapple_box.position.x = 0
+		$grapple/grapple_hook/grapple.size.x = 0
+		$grapple/grapple_hook.monitoring = false
+		grappling = false
+		has_grapple_target = false
 		
 	if direction != 0:
 		if direction > 0:
-			if Input.is_action_pressed("pause") == false:
-				velocity.x = 1 * SPEED
+			if Input.is_action_pressed("jump") == false:
+				if Input.is_action_pressed("pause") == false:
+					velocity.x = 1 * SPEED
 				rotation_degrees += 3
 		else:
-			if Input.is_action_pressed("pause") == false:
-				velocity.x = -1 * SPEED
+			if Input.is_action_pressed("jump") == false:
+				if Input.is_action_pressed("pause") == false:
+					velocity.x = -1 * SPEED
 				rotation_degrees += -3
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = JUMP_VELOCITY
-	if direction:
-		pass
-	else:
+	if direction == 0:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
-
 	move_and_slide()
 
 
@@ -190,6 +210,18 @@ func die_saw():
 	get_tree().reload_current_scene()
 
 
-func _on_grapple_hook_body_entered(body: Node2D) -> void:
-	if body is tile:
-		grappling == true
+
+		
+		
+
+
+func _on_grapple_hook_body_shape_entered(body_rid: RID, body: Node2D, _body_shape_index: int, _local_shape_index: int) -> void:
+	if has_grapple_target:
+		return
+		
+	if body is TileMapLayer:
+		velocity = Vector2(0,0)
+		grappling = true
+		var tile_coords: Vector2i = body.get_coords_for_body_rid(body_rid)
+		grapple_location = body.to_global(body.map_to_local(tile_coords))
+		has_grapple_target = true
