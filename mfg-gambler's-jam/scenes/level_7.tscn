@@ -1,0 +1,15 @@
+[gd_scene format=4 uid="uid://bojrq0pekqpst"]
+
+[ext_resource type="PackedScene" uid="uid://cenl04vasvioy" path="res://scenes/tiles.tscn" id="1_huyg5"]
+[ext_resource type="PackedScene" uid="uid://bvxco5sje3trn" path="res://scenes/frank_the_crank.tscn" id="2_cjsqb"]
+
+[node name="level_7" type="Node2D" unique_id=169661888]
+
+[node name="tiles" parent="." unique_id=95918254 instance=ExtResource("1_huyg5")]
+tile_map_data = PackedByteArray("AAAAAAAAAAACAAEAAAAAAAEAAAACAAEAAAAAAAIAAAACAAEAAAAAAAMAAAACAAEAAAAAAAQAAAACAAEAAAAAAAUAAAACAAEAAAAAAAYAAAACAAEAAAABAAcAAAABAAAAAAACAAcAAAABAAAAAAADAAcAAAABAAAAAAAEAAcAAAABAAAAAAAFAAcAAAABAAAAAAAGAAcAAAABAAAAAAABAP//AAABAAIAAAACAP//AAABAAIAAAADAP//AAABAAIAAAAEAP//AAABAAIAAAAFAP//AAABAAIAAAAGAP//AAABAAIAAAAHAP//AAABAAIAAAAIAP//AAABAAIAAAAJAP//AAABAAIAAAAKAP//AAABAAIAAAALAP//AAABAAIAAAAMAP//AAABAAIAAAANAP//AAABAAIAAAAOAP//AAABAAIAAAAPAP//AAABAAIAAAAQAP//AAABAAIAAAARAP//AAABAAIAAAA=")
+
+[node name="frank_the_crank" parent="." unique_id=2045784262 instance=ExtResource("2_cjsqb")]
+position = Vector2(150, 650)
+mode = "grapple"
+
+[node name="Camera2D" type="Camera2D" parent="frank_the_crank" unique_id=265955450]

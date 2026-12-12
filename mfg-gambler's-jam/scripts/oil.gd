@@ -8,4 +8,4 @@ func _ready() -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.has_method("die_oil"):
-		body.die_oil()
+		body.die_oil(self)

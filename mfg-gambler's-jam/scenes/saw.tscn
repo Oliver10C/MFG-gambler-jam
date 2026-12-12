@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://bx87m6hmbamy0" path="res://scripts/saw.gd" id="1_kprxg"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6gei2"]
-radius = 45.510986
+radius = 39.5
 
 [node name="saw" type="Area2D" unique_id=802881248]
 scale = Vector2(2, 2)

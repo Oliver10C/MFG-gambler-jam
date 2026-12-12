@@ -1,0 +1,76 @@
+[gd_scene format=3 uid="uid://bvxco5sje3trn"]
+
+[ext_resource type="Script" uid="uid://np7wcp08upvw" path="res://scripts/frank_the_crank.gd" id="1_t8ech"]
+[ext_resource type="Texture2D" uid="uid://dj45tmgikvlk6" path="res://sprites/grapple crank.png" id="2_gvhu0"]
+[ext_resource type="Texture2D" uid="uid://c2ak1uf1s3lwk" path="res://sprites/CIRCLE  BALL.png" id="2_pe8rc"]
+[ext_resource type="Texture2D" uid="uid://cnv5ccjheyomx" path="res://sprites/sticky crank.png" id="3_wo78s"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dcxud"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_gvhu0")
+}],
+"loop": 1,
+"name": &"grapple",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_pe8rc")
+}],
+"loop": 1,
+"name": &"normal",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_wo78s")
+}],
+"loop": 1,
+"name": &"sticky",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_jxb2u"]
+radius = 6.9999995
+height = 63.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_dcxud"]
+radius = 29.038767
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dcxud"]
+size = Vector2(100, 5)
+
+[node name="frank_the_crank" type="CharacterBody2D" unique_id=2045784262]
+script = ExtResource("1_t8ech")
+
+[node name="anim" type="AnimatedSprite2D" parent="." unique_id=630128057]
+position = Vector2(19, -20.5)
+scale = Vector2(4, 4)
+sprite_frames = SubResource("SpriteFrames_dcxud")
+animation = &"grapple"
+
+[node name="handle" type="CollisionShape2D" parent="." unique_id=105140034]
+position = Vector2(31.5, 0)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_jxb2u")
+
+[node name="gear" type="CollisionShape2D" parent="." unique_id=1880990081]
+shape = SubResource("CircleShape2D_dcxud")
+
+[node name="grapple" type="ColorRect" parent="." unique_id=45453733]
+offset_left = 69.0
+offset_top = -3.0
+offset_right = 85.0
+offset_bottom = 2.0
+color = Color(0.14117648, 0.30980393, 0.84313726, 1)
+
+[node name="grapple_hook" type="Area2D" parent="grapple" unique_id=1071531523]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="grapple/grapple_hook" unique_id=1950664530]
+position = Vector2(50, 2.5)
+shape = SubResource("RectangleShape2D_dcxud")
+one_way_collision_direction = Vector2(1, 0)
+
+[connection signal="body_entered" from="grapple/grapple_hook" to="." method="_on_grapple_hook_body_entered"]

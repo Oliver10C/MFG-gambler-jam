@@ -1,20 +1,19 @@
 class_name player
 extends CharacterBody2D
 
-
 const SPEED = 300.0
 var JUMP_VELOCITY = -700.0
 var stop_movement = false
-var mode = "normal"
+@export_enum("normal","sticky","grapple") var mode: String = "normal"
 const GRAVITY := 980.0
 var surface_normal := Vector2.UP # Tracks the last touched surface (starts as floor)
 var jump_timer := 0.0
 var last_normal := Vector2.UP
-
+var stick_grace_timer: float = 0.0
+var pause_dropping: bool = false
+var grappling = false
 
 func _physics_process(delta: float) -> void:
-	
-	
 	if stop_movement == true:
 		set_physics_process(false)
 	if mode == "normal":
@@ -23,7 +22,9 @@ func _physics_process(delta: float) -> void:
 	elif mode == "sticky":
 		$anim.play("sticky")
 		sticky_mode(delta)
-	
+	elif mode == "grapple":
+		$anim.play("grapple")
+		grapple_mode(delta)
 
 func normal_mode(delta: float):
 	var direction := Input.get_axis("move_left", "move_right")
@@ -53,66 +54,131 @@ func normal_mode(delta: float):
 func sticky_mode(delta: float) -> void:
 	if jump_timer > 0.0:
 		jump_timer -= delta
+		if is_on_ceiling() or is_on_wall():
+			jump_timer = 0.0
+
+	# Check pause drop state: detach and use normal gravity until hitting the floor or releasing pause
+	if Input.is_action_pressed("pause"):
+		if not is_on_floor():
+			pause_dropping = true
+			stick_grace_timer = 0.0
+		else:
+			pause_dropping = false
+	else:
+		pause_dropping = false
 
 	var direction := Input.get_axis("move_left", "move_right")
-	var on_surface := (is_on_floor() or is_on_wall() or is_on_ceiling()) and jump_timer <= 0.0
-
-	# 1. Update last_normal whenever touching any surface
 	var collision_count := get_slide_collision_count()
-	if collision_count > 0 and jump_timer <= 0.0:
-		var normal_sum := Vector2.ZERO
-		for i in collision_count:
-			normal_sum += get_slide_collision(i).get_normal()
-		if normal_sum != Vector2.ZERO:
-			last_normal = normal_sum.normalized()
+	var was_in_air := stick_grace_timer <= 0.0
 
-	# 2. Apply normal gravity in mid-air, or stick to the surface
+	# 1. Update last_normal on contact (skip if pause_dropping is active)
+	if collision_count > 0 and jump_timer <= 0.0 and not pause_dropping:
+		stick_grace_timer = 0.2
+		var best_normal := get_slide_collision(collision_count - 1).get_normal()
+		if direction != 0:
+			var travel_dir := last_normal.rotated(PI / 2.0) * direction
+			for i in collision_count:
+				var n := get_slide_collision(i).get_normal()
+				if n.dot(travel_dir) < -0.5:
+					best_normal = n
+					break
+
+		if was_in_air:
+			last_normal = best_normal.normalized()
+		else:
+			last_normal = last_normal.slerp(best_normal, 0.7).normalized()
+	else:
+		stick_grace_timer -= delta
+		if stick_grace_timer > 0.0 and direction != 0 and jump_timer <= 0.0 and not pause_dropping:
+			last_normal = last_normal.rotated(direction * 15.0 * delta).normalized()
+
+	var on_surface := stick_grace_timer > 0.0 and jump_timer <= 0.0 and not pause_dropping
+
+	# 2. Apply normal gravity in mid-air / pause_dropping, or stick to the surface
 	if not on_surface:
 		velocity += get_gravity() * delta
 	else:
-		velocity = -last_normal * 150.0
+		velocity = -last_normal * 300.0
 
-	# 3. Move along the floor, wall, or ceiling
+	# 3. Move along the floor, wall, or ceiling (or rotate in place when paused)
 	if Input.is_action_pressed("pause"):
 		if on_surface:
-			velocity = -last_normal * 150.0
+			# On the floor while holding pause: stay planted
+			velocity = -last_normal * 300.0
 		else:
+			# Falling with normal gravity: stop horizontal velocity
 			velocity.x = 0.0
+		if direction != 0:
+			rotation_degrees += 3.0 * direction
 	elif direction != 0:
 		if on_surface:
 			var tangent := last_normal.rotated(PI / 2.0)
-			velocity = (tangent * direction * SPEED) + (-last_normal * 150.0)
+			velocity = (tangent * direction * SPEED) + (-last_normal * 300.0)
 		elif jump_timer <= 0.0:
-			# Only allow horizontal air steering after the initial wall-jump propel finishes
 			velocity.x = direction * SPEED
 		rotation_degrees += 3.0 * direction
 	else:
 		if on_surface:
-			velocity = -last_normal * 150.0
+			velocity = -last_normal * 300.0
 		elif jump_timer <= 0.0:
 			velocity.x = move_toward(velocity.x, 0, SPEED)
 
 	# 4. Propel directly opposite the wall, floor, or ceiling on jump
 	if Input.is_action_just_pressed("jump") and on_surface:
-		jump_timer = 0.2 # Protects the propel velocity from being overwritten immediately
+		jump_timer = 0.2
+		stick_grace_timer = 0.0
 		if is_on_wall():
-			# get_wall_normal() points directly away from the wall
 			velocity = get_wall_normal() * abs(JUMP_VELOCITY)
 		elif is_on_floor():
 			velocity.y = -abs(JUMP_VELOCITY)
 		elif is_on_ceiling():
 			velocity.y = abs(JUMP_VELOCITY)
+		else:
+			velocity = last_normal * abs(JUMP_VELOCITY)
+
+	move_and_slide()
+
+func grapple_mode(delta: float):
+	var direction := Input.get_axis("move_left", "move_right")
+	# Add the gravity.
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+		
+	if Input.is_action_pressed("pause"):
+		velocity.x = 0
+		$grapple/grapple_hook/grapple_box.shape.size.x += 16
+		$grapple/grapple_hook/grapple_box.position.x += 8
+		
+	if direction != 0:
+		if direction > 0:
+			if Input.is_action_pressed("pause") == false:
+				velocity.x = 1 * SPEED
+				rotation_degrees += 3
+		else:
+			if Input.is_action_pressed("pause") == false:
+				velocity.x = -1 * SPEED
+				rotation_degrees += -3
+	if Input.is_action_just_pressed("jump") and is_on_floor():
+		velocity.y = JUMP_VELOCITY
+	if direction:
+		pass
+	else:
+		velocity.x = move_toward(velocity.x, 0, SPEED)
 
 	move_and_slide()
 
 
-func die_oil():
+func die_oil(hazard: Area2D = null):
 	stop_movement = true
 	velocity = Vector2(0,0)
 	var tween = create_tween()
 	var tween2 = create_tween()
-	tween.tween_property(self, "rotation_degrees", -90, 2)
-	tween2.tween_property(self, "global_position:y", global_position.y+80, 2)
+	if hazard.rotation_degrees == 0:
+		tween.tween_property(self, "rotation_degrees", -90, 2)
+		tween2.tween_property(self, "global_position:y", global_position.y+80, 2)
+	elif hazard.rotation_degrees == 180:
+		tween.tween_property(self, "rotation_degrees", 90, 2)
+		tween2.tween_property(self, "global_position:y", global_position.y-80, 2)
 	await tween2.finished
 	get_tree().reload_current_scene()
 func die_saw():
@@ -122,3 +188,8 @@ func die_saw():
 	tween.tween_property($anim,"position", Vector2(randf_range(-3000,3000),randf_range(-3000,3000)),1.5)
 	await tween.finished
 	get_tree().reload_current_scene()
+
+
+func _on_grapple_hook_body_entered(body: Node2D) -> void:
+	if body is tile:
+		grappling == true
