@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://cnb0bsdtns013"
+path="res://.godot/imported/Video Project 4.mp3-2b762d1b823c2097fb9e09c1211819b7.mp3str"
+
+[deps]
+
+source_file="res://music and SFX/Video Project 4.mp3"
+dest_files=["res://.godot/imported/Video Project 4.mp3-2b762d1b823c2097fb9e09c1211819b7.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

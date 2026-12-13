@@ -2,24 +2,43 @@
 
 [ext_resource type="Script" uid="uid://np7wcp08upvw" path="res://scripts/frank_the_crank.gd" id="1_t8ech"]
 [ext_resource type="Texture2D" uid="uid://dj45tmgikvlk6" path="res://sprites/grapple crank.png" id="2_gvhu0"]
-[ext_resource type="Texture2D" uid="uid://i08xcq025bvb" path="res://sprites/all_crank.png" id="2_lyfh5"]
+[ext_resource type="Texture2D" uid="uid://b5jqrrywakqk8" path="res://sprites/all_crank3.png" id="2_lbk0k"]
 [ext_resource type="Texture2D" uid="uid://du75yg2xdr448" path="res://sprites/bomb_crank.png" id="2_n1xm0"]
 [ext_resource type="Texture2D" uid="uid://c2ak1uf1s3lwk" path="res://sprites/CIRCLE  BALL.png" id="2_pe8rc"]
+[ext_resource type="Texture2D" uid="uid://b2kdctvxvjrhg" path="res://sprites/all_crank1.png" id="2_tft4t"]
 [ext_resource type="Texture2D" uid="uid://cnv5ccjheyomx" path="res://sprites/sticky crank.png" id="3_wo78s"]
+[ext_resource type="Texture2D" uid="uid://d2tf8ds4o88ge" path="res://sprites/all_crank2.png" id="4_1usil"]
 [ext_resource type="AudioStream" uid="uid://bseevbehb43rt" path="res://music and SFX/death1.mp3" id="5_80r4a"]
 [ext_resource type="AudioStream" uid="uid://cnxwfxoq3wxr3" path="res://music and SFX/death2.mp3" id="6_caris"]
 [ext_resource type="AudioStream" uid="uid://dgxhytcb8kqua" path="res://music and SFX/death3.mp3" id="7_n1xm0"]
 [ext_resource type="AudioStream" uid="uid://dq0xlp4thtn6s" path="res://music and SFX/jump.mp3" id="8_lyfh5"]
 [ext_resource type="AudioStream" uid="uid://dtpnxj6ldbpjg" path="res://music and SFX/beatbox.mp3" id="9_caris"]
+[ext_resource type="AudioStream" uid="uid://cnb0bsdtns013" path="res://music and SFX/Video Project 4.mp3" id="12_tft4t"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_dcxud"]
 animations = [{
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("2_lyfh5")
+"texture": ExtResource("2_lbk0k")
 }],
 "loop": 1,
-"name": &"all",
+"name": &"all_cannon",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_tft4t")
+}],
+"loop": 1,
+"name": &"all_grapple",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_1usil")
+}],
+"loop": 1,
+"name": &"all_sticky",
 "speed": 5.0
 }, {
 "frames": [{
@@ -67,13 +86,12 @@ size = Vector2(0, 5)
 
 [node name="frank_the_crank" type="CharacterBody2D" unique_id=2045784262]
 script = ExtResource("1_t8ech")
-mode = null
 
 [node name="anim" type="AnimatedSprite2D" parent="." unique_id=630128057]
 position = Vector2(19, -20.5)
 scale = Vector2(4, 4)
 sprite_frames = SubResource("SpriteFrames_dcxud")
-animation = &"all"
+animation = &"all_sticky"
 
 [node name="handle" type="CollisionShape2D" parent="." unique_id=105140034]
 position = Vector2(31.5, 0)
@@ -113,5 +131,8 @@ stream = ExtResource("8_lyfh5")
 
 [node name="Beatbox" type="AudioStreamPlayer" parent="." unique_id=72161140]
 stream = ExtResource("9_caris")
+
+[node name="Boom" type="AudioStreamPlayer" parent="." unique_id=699076575]
+stream = ExtResource("12_tft4t")
 
 [connection signal="body_shape_entered" from="grapple/grapple_hook" to="." method="_on_grapple_hook_body_shape_entered"]

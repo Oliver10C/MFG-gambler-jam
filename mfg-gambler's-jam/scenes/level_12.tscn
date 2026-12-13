@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://cko6ey53jv567"]
+
+[ext_resource type="Texture2D" uid="uid://i08xcq025bvb" path="res://sprites/all_crank.png" id="1_e70vc"]
+[ext_resource type="Texture2D" uid="uid://doksa2gx6sijy" path="res://sprites/heaven_blast.png" id="2_id162"]
+[ext_resource type="PackedScene" uid="uid://dpxn6fiumt8yw" path="res://scenes/conveyor.tscn" id="3_3o5g6"]
+
+[node name="level_12" type="Node2D" unique_id=1198188350]
+
+[node name="AllCrank" type="Sprite2D" parent="." unique_id=2015727026]
+position = Vector2(496.00003, 462)
+rotation = -1.5707964
+scale = Vector2(15, 15)
+texture = ExtResource("1_e70vc")
+
+[node name="HeavenBlast" type="Sprite2D" parent="." unique_id=1305897491]
+position = Vector2(576, 65.000015)
+scale = Vector2(10, 16.8)
+texture = ExtResource("2_id162")
+
+[node name="Label" type="Label" parent="." unique_id=1822102809]
+offset_right = 40.0
+offset_bottom = 28.0
+theme_override_font_sizes/font_size = 54
+text = "You did it, Frank.               You're a god."
+horizontal_alignment = 1
+
+[node name="conveyor" parent="." unique_id=2116445677 instance=ExtResource("3_3o5g6")]

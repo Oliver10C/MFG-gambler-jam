@@ -6,7 +6,7 @@ var JUMP_VELOCITY = -700.0
 var stop_movement = false
 @export_enum("normal","sticky","grapple","cannon","all") var mode: String = "normal"
 const GRAVITY := 980.0
-var surface_normal := Vector2.UP # Tracks the last touched surface (starts as floor)
+var surface_normal := Vector2.UP 
 var jump_timer := 0.0
 var last_normal := Vector2.UP
 var stick_grace_timer: float = 0.0
@@ -18,6 +18,7 @@ var grapple_speed = 800
 var floor_touch = false
 var high_jumping = false
 var form = "normal"
+var cannon_airborne := false
 
 func _ready() -> void:
 	$Beatbox.play()
@@ -43,7 +44,6 @@ func _physics_process(delta: float) -> void:
 		cannon_mode(delta)
 	elif mode == "all":
 		$grapple.set_deferred("process_mode", PROCESS_MODE_INHERIT)
-		$anim.play("all")
 		all_mode(delta)
 
 func normal_mode(delta: float):
@@ -78,7 +78,6 @@ func sticky_mode(delta: float) -> void:
 		if is_on_ceiling() or is_on_wall():
 			jump_timer = 0.0
 
-	# Check pause drop state: detach and use normal gravity until hitting the floor or releasing pause
 	if Input.is_action_pressed("pause"):
 		if not is_on_floor():
 			pause_dropping = true
@@ -92,7 +91,6 @@ func sticky_mode(delta: float) -> void:
 	var collision_count := get_slide_collision_count()
 	var was_in_air := stick_grace_timer <= 0.0
 
-	# 1. Update last_normal on contact (skip if pause_dropping is active)
 	if collision_count > 0 and jump_timer <= 0.0 and not pause_dropping:
 		stick_grace_timer = 0.2
 		var best_normal := get_slide_collision(collision_count - 1).get_normal()
@@ -115,19 +113,15 @@ func sticky_mode(delta: float) -> void:
 
 	var on_surface := stick_grace_timer > 0.0 and jump_timer <= 0.0 and not pause_dropping
 
-	# 2. Apply normal gravity in mid-air / pause_dropping, or stick to the surface
 	if not on_surface:
 		velocity += get_gravity() * delta
 	else:
 		velocity = -last_normal * 300.0
 
-	# 3. Move along the floor, wall, or ceiling (or rotate in place when paused)
 	if Input.is_action_pressed("pause"):
 		if on_surface:
-			# On the floor while holding pause: stay planted
 			velocity = -last_normal * 300.0
 		else:
-			# Falling with normal gravity: stop horizontal velocity
 			velocity.x = 0.0
 		if direction != 0:
 			rotation_degrees += 3.0 * direction
@@ -144,7 +138,6 @@ func sticky_mode(delta: float) -> void:
 		elif jump_timer <= 0.0:
 			velocity.x = move_toward(velocity.x, 0, SPEED)
 
-	# 4. Propel directly opposite the wall, floor, or ceiling on jump
 	if Input.is_action_just_pressed("jump") and on_surface:
 		$Jump.play()
 		jump_timer = 0.2
@@ -169,7 +162,6 @@ func grapple_mode(delta: float):
 		velocity = grap_direction * grapple_speed
 		move_and_slide()
 		
-		# Stop grappling once you collide with the tile (or get close enough)
 		
 	if Input.is_action_pressed("pause"):
 		velocity.x = 0
@@ -229,7 +221,7 @@ func cannon_mode(delta: float):
 			if get_slide_collision(i).get_local_shape() == $handle:
 				floor_touch = true
 		if floor_touch == true:
-			$Jump.play()
+			$Boom.play()
 			high_jumping = true
 			velocity = -global_transform.x * 1500
 			print(velocity)
@@ -249,90 +241,21 @@ func cannon_mode(delta: float):
 
 
 func all_mode(delta: float) -> void:
+	print()
+	var on_surface := stick_grace_timer > 0.0 and jump_timer <= 0.0 and not pause_dropping
 	if Input.is_action_just_pressed("change_form"):
 		if form == "normal":
+			$anim.play("all_grapple")
+			$grapple.set_deferred("process_mode", PROCESS_MODE_INHERIT)
 			form = "grapple"
 		elif form == "grapple":
+			$anim.play("all_cannon")
+			$grapple.set_deferred("process_mode", PROCESS_MODE_DISABLED)
 			form = "cannon"
 		elif form == "cannon":
+			$anim.play("all_sticky")
 			form = "normal"
 	
-	if jump_timer > 0.0:
-		jump_timer -= delta
-		if is_on_ceiling() or is_on_wall():
-			jump_timer = 0.0
-	if grappling == true:
-		var grap_direction: Vector2 = global_position.direction_to(grapple_location)
-		velocity = grap_direction * grapple_speed
-		move_and_slide()
-	# Check pause drop state: detach and use normal gravity until hitting the floor or releasing pause
-	if Input.is_action_pressed("pause"):
-		if not is_on_floor():
-			pause_dropping = true
-			stick_grace_timer = 0.0
-		else:
-			pause_dropping = false
-	else:
-		pause_dropping = false
-
-	var direction := Input.get_axis("move_left", "move_right")
-	var collision_count := get_slide_collision_count()
-	var was_in_air := stick_grace_timer <= 0.0
-
-	# 1. Update last_normal on contact (skip if pause_dropping is active)
-	if collision_count > 0 and jump_timer <= 0.0 and not pause_dropping:
-		stick_grace_timer = 0.2
-		var best_normal := get_slide_collision(collision_count - 1).get_normal()
-		if direction != 0:
-			var travel_dir := last_normal.rotated(PI / 2.0) * direction
-			for i in collision_count:
-				var n := get_slide_collision(i).get_normal()
-				if n.dot(travel_dir) < -0.5:
-					best_normal = n
-					break
-
-		if was_in_air:
-			last_normal = best_normal.normalized()
-		else:
-			last_normal = last_normal.slerp(best_normal, 0.7).normalized()
-	else:
-		stick_grace_timer -= delta
-		if stick_grace_timer > 0.0 and direction != 0 and jump_timer <= 0.0 and not pause_dropping:
-			last_normal = last_normal.rotated(direction * 15.0 * delta).normalized()
-
-	var on_surface := stick_grace_timer > 0.0 and jump_timer <= 0.0 and not pause_dropping
-
-	# 2. Apply normal gravity in mid-air / pause_dropping, or stick to the surface
-	if not on_surface:
-		velocity += get_gravity() * delta
-	else:
-		velocity = -last_normal * 300.0
-
-	# 3. Move along the floor, wall, or ceiling (or rotate in place when paused)
-	if Input.is_action_pressed("pause"):
-		if on_surface:
-			# On the floor while holding pause: stay planted
-			velocity = -last_normal * 300.0
-		else:
-			# Falling with normal gravity: stop horizontal velocity
-			velocity.x = 0.0
-		if direction != 0:
-			rotation_degrees += 3.0 * direction
-	elif direction != 0:
-		if on_surface:
-			var tangent := last_normal.rotated(PI / 2.0)
-			velocity = (tangent * direction * SPEED) + (-last_normal * 300.0)
-		elif jump_timer <= 0.0:
-			velocity.x = direction * SPEED
-		rotation_degrees += 3.0 * direction
-	else:
-		if on_surface:
-			velocity = -last_normal * 300.0
-		elif jump_timer <= 0.0 or direction == 0:
-			if high_jumping == false:
-				velocity.x = move_toward(velocity.x, 0, SPEED)
-
-	# 4. Propel directly opposite the wall, floor, or ceiling on jump
 	if Input.is_action_pressed("jump") and on_surface:
 		if form == "normal":
 			$Jump.play()
@@ -356,17 +279,22 @@ func all_mode(delta: float) -> void:
 				
 		elif form == "cannon":
 			for i in get_slide_collision_count():
-				if get_slide_collision(i).get_local_shape() == $handle:
+				var collision = get_slide_collision(i)
+				if collision.get_local_shape() == $handle:
 					floor_touch = true
-			if floor_touch == true:
-				$Jump.play()
-				high_jumping = true
-				velocity = -global_transform.x * 1500
-				print(velocity)
-				floor_touch = false
-			else:
-				$Jump.play()
-				velocity.y = JUMP_VELOCITY
+				if floor_touch:
+					$Boom.play()
+					high_jumping = true
+					jump_timer = 0.2
+					stick_grace_timer = 0.0
+					cannon_airborne = false
+					velocity = -global_transform.x * 1500
+					floor_touch = false
+				else:
+					$Jump.play()
+					jump_timer = 0.2
+					stick_grace_timer = 0.0
+					velocity = last_normal * abs(JUMP_VELOCITY)
 	else:
 		$grapple/grapple_hook/grapple_box.shape.size.x = 0
 		$grapple/grapple_hook/grapple_box.position.x = 0
@@ -374,7 +302,91 @@ func all_mode(delta: float) -> void:
 		$grapple/grapple_hook.monitoring = false
 		grappling = false
 		has_grapple_target = false
+	on_surface = stick_grace_timer > 0.0 and jump_timer <= 0.0 and not pause_dropping
+	
+	if grappling:
+		var grap_direction = global_position.direction_to(grapple_location)
+		velocity = grap_direction * grapple_speed
+		move_and_slide()
+		return
+	else: 
+		pass
+		
+	if jump_timer > 0.0:
+		jump_timer -= delta
+		if is_on_ceiling() or is_on_wall():
+			jump_timer = 0.0
+	if Input.is_action_pressed("pause"):
+		if not is_on_floor():
+			pause_dropping = true
+			stick_grace_timer = 0.0
+		else:
+			pause_dropping = false
+	else:
+		pause_dropping = false
+
+	var direction := Input.get_axis("move_left", "move_right")
+	var collision_count := get_slide_collision_count()
+	var was_in_air := stick_grace_timer <= 0.0
+
+	if collision_count > 0 and jump_timer <= 0.0 and not pause_dropping and not high_jumping:
+		stick_grace_timer = 0.2
+		var best_normal := get_slide_collision(collision_count - 1).get_normal()
+		if direction != 0:
+			var travel_dir := last_normal.rotated(PI / 2.0) * direction
+			for i in collision_count:
+				var n := get_slide_collision(i).get_normal()
+				if n.dot(travel_dir) < -0.5:
+					best_normal = n
+					break
+
+		if was_in_air:
+			last_normal = best_normal.normalized()
+		else:
+			last_normal = last_normal.slerp(best_normal, 0.7).normalized()
+	else:
+		stick_grace_timer -= delta
+		if stick_grace_timer > 0.0 and direction != 0 and jump_timer <= 0.0 and not pause_dropping:
+			last_normal = last_normal.rotated(direction * 15.0 * delta).normalized()
+
+
+	if high_jumping:
+		velocity += get_gravity() * delta
+	elif not on_surface:
+		velocity += get_gravity() * delta
+	else:
+		velocity = -last_normal * 300.0
+	
+	if 0 == 0:
+		if Input.is_action_pressed("pause"):
+			if on_surface:
+				velocity = -last_normal * 300.0
+			else:
+				velocity.x = 0.0
+			if direction != 0:
+				rotation_degrees += 3.0 * direction
+		elif direction != 0:
+			if on_surface:
+				var tangent := last_normal.rotated(PI / 2.0)
+				velocity = (tangent * direction * SPEED) + (-last_normal * 300.0)
+			elif jump_timer <= 0.0:
+				velocity.x = direction * SPEED
+			rotation_degrees += 3.0 * direction
+		else:
+			if on_surface:
+				velocity = -last_normal * 300.0
+			elif jump_timer <= 0.0 or direction == 0:
+				if high_jumping == false:
+					velocity.x = move_toward(velocity.x, 0, SPEED)
+	
 	move_and_slide()
+	if high_jumping:
+		if not is_on_floor() and not is_on_wall() and not is_on_ceiling():
+			cannon_airborne = true
+	if cannon_airborne and (is_on_floor() or is_on_wall() or is_on_ceiling()):
+		high_jumping = false
+		cannon_airborne = false
+		stick_grace_timer = 0.2
 
 
 
