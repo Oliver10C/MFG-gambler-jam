@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://dqqs654qwh56g" path="res://sprites/button.png" id="6_wo48x"]
 [ext_resource type="Texture2D" uid="uid://byafnh31g2tau" path="res://sprites/doorbreaking.png" id="8_6cvei"]
 [ext_resource type="Texture2D" uid="uid://d0d3lxac65xns" path="res://sprites/metal_door.png" id="8_ne2mo"]
+[ext_resource type="PackedScene" uid="uid://dpxn6fiumt8yw" path="res://scenes/conveyor.tscn" id="10_que50"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_6gei2"]
 size = Vector2(80, 80)
@@ -330,6 +331,30 @@ shape = SubResource("RectangleShape2D_bec4j")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="door_opened" unique_id=987499802]
 position = Vector2(2850, 5650)
 shape = SubResource("CircleShape2D_dcxud")
+
+[node name="conveyor" parent="." unique_id=2116445677 instance=ExtResource("10_que50")]
+repeat_times = 15
+
+[node name="Label" type="Label" parent="." unique_id=549978305]
+offset_left = 550.0
+offset_top = 250.0
+offset_right = 922.0
+offset_bottom = 337.0
+theme_override_font_sizes/font_size = 24
+text = "Hold space to adjust your 
+crank without moving.
+Think before you jump!"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=1263825665]
+offset_left = 639.0
+offset_top = 3897.0
+offset_right = 1341.0
+offset_bottom = 3984.0
+theme_override_font_sizes/font_size = 24
+text = "This is a hard part! 
+Remember to position your crank before jumping!"
+horizontal_alignment = 1
 
 [connection signal="body_entered" from="button" to="." method="_on_button_body_entered"]
 [connection signal="body_entered" from="button2" to="." method="_on_button_2_body_entered"]

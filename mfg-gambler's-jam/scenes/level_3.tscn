@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://bvxco5sje3trn" path="res://scenes/frank_the_crank.tscn" id="2_uwxec"]
 [ext_resource type="PackedScene" uid="uid://ursosgu6ssak" path="res://scenes/oil.tscn" id="3_uwxec"]
 [ext_resource type="PackedScene" uid="uid://bv5c4qakttbe6" path="res://scenes/exit_door.tscn" id="4_1pn4d"]
+[ext_resource type="PackedScene" uid="uid://dpxn6fiumt8yw" path="res://scenes/conveyor.tscn" id="5_ah8om"]
 
 [node name="level_3" type="Node2D" unique_id=1798845387]
 
@@ -35,3 +36,16 @@ position = Vector2(950, 3350)
 
 [node name="exit_door" parent="." unique_id=608242072 instance=ExtResource("4_1pn4d")]
 position = Vector2(1250, -3450)
+
+[node name="conveyor" parent="." unique_id=2116445677 instance=ExtResource("5_ah8om")]
+repeat_times = 7
+
+[node name="Label" type="Label" parent="." unique_id=1162783262]
+offset_left = 1750.0
+offset_top = 2850.0
+offset_right = 2287.0
+offset_bottom = 2937.0
+theme_override_font_sizes/font_size = 24
+text = "Grab the ledges and pull yourself up!
+Catching yourself is essential!"
+horizontal_alignment = 1

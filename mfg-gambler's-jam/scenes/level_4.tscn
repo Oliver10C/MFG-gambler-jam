@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://c5w8psl5btxjh" path="res://scenes/saw.tscn" id="3_6j14n"]
 [ext_resource type="PackedScene" uid="uid://ursosgu6ssak" path="res://scenes/oil.tscn" id="4_rbbjd"]
 [ext_resource type="PackedScene" uid="uid://bv5c4qakttbe6" path="res://scenes/exit_door.tscn" id="5_wom6i"]
+[ext_resource type="PackedScene" uid="uid://dpxn6fiumt8yw" path="res://scenes/conveyor.tscn" id="6_ycko3"]
 
 [node name="level_4" type="Node2D" unique_id=1250641765]
 
@@ -276,3 +277,16 @@ position = Vector2(5350, 2250)
 
 [node name="exit_door" parent="." unique_id=608242072 instance=ExtResource("5_wom6i")]
 position = Vector2(7050, 2550)
+
+[node name="conveyor" parent="." unique_id=2116445677 instance=ExtResource("6_ycko3")]
+repeat_times = 13
+
+[node name="Label" type="Label" parent="." unique_id=1317154529]
+offset_left = 350.0
+offset_top = 250.0
+offset_right = 722.0
+offset_bottom = 337.0
+theme_override_font_sizes/font_size = 24
+text = "Bro's the hulk
+ im crine"
+horizontal_alignment = 1

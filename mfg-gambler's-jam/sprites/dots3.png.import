@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dekx6e5825uc0"
-path="res://.godot/imported/oil factory.png-1cc81680c756383de93b07a641be224b.ctex"
+uid="uid://82wfkwoqpxal"
+path="res://.godot/imported/dots3.png-f4ca6fd8db3e6291346c71d24f4f1787.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/oil factory.png"
-dest_files=["res://.godot/imported/oil factory.png-1cc81680c756383de93b07a641be224b.ctex"]
+source_file="res://sprites/dots3.png"
+dest_files=["res://.godot/imported/dots3.png-f4ca6fd8db3e6291346c71d24f4f1787.ctex"]
 
 [params]
 

@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://ql40elw4rfet"]
+
+[ext_resource type="Script" uid="uid://btkxdrexspcd5" path="res://scripts/title.gd" id="1_p6dhs"]
+[ext_resource type="Texture2D" uid="uid://c2ak1uf1s3lwk" path="res://sprites/CIRCLE  BALL.png" id="1_wosw1"]
+[ext_resource type="PackedScene" uid="uid://dpxn6fiumt8yw" path="res://scenes/conveyor.tscn" id="2_p6dhs"]
+
+[node name="title" type="Node2D" unique_id=264261451]
+script = ExtResource("1_p6dhs")
+
+[node name="crank_heffley" type="Node2D" parent="." unique_id=1801321203]
+position = Vector2(379, 339)
+
+[node name="CircleBall" type="Sprite2D" parent="crank_heffley" unique_id=1979227558]
+position = Vector2(101.00003, -101)
+scale = Vector2(20.225, 20.225)
+texture = ExtResource("1_wosw1")
+
+[node name="conveyor" parent="." unique_id=2116445677 instance=ExtResource("2_p6dhs")]
+modulate = Color(0.6431373, 0.6431373, 0.6431373, 0.43529412)
+scale = Vector2(2.69, 2.69)
+
+[node name="Button" type="Button" parent="." unique_id=307514279]
+offset_left = 792.0
+offset_top = 266.0
+offset_right = 1120.0
+offset_bottom = 435.0
+theme_override_font_sizes/font_size = 66
+text = "PLAY"
+
+[node name="Label" type="Label" parent="." unique_id=306138242]
+offset_left = 31.0
+offset_top = 19.0
+offset_right = 1182.0
+offset_bottom = 226.0
+theme_override_font_sizes/font_size = 113
+text = "Frank the Crank"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

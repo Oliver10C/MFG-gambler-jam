@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://c5w8psl5btxjh" path="res://scenes/saw.tscn" id="4_5xbjy"]
 [ext_resource type="PackedScene" uid="uid://bv5c4qakttbe6" path="res://scenes/exit_door.tscn" id="5_4nkto"]
 [ext_resource type="PackedScene" uid="uid://dfcbdlawl5uat" path="res://scenes/under_oil.tscn" id="6_fcfvj"]
+[ext_resource type="PackedScene" uid="uid://dpxn6fiumt8yw" path="res://scenes/conveyor.tscn" id="7_pa8r4"]
 
 [node name="level_1" type="Node2D" unique_id=178905378]
 
@@ -166,3 +167,16 @@ position = Vector2(3450, 150)
 [node name="under_oil11" parent="." unique_id=900327589 instance=ExtResource("6_fcfvj")]
 position = Vector2(4500.0005, 775)
 scale = Vector2(8.000001, 22.999998)
+
+[node name="conveyor" parent="." unique_id=2116445677 instance=ExtResource("7_pa8r4")]
+repeat_times = 11
+
+[node name="Label" type="Label" parent="." unique_id=1562801816]
+offset_left = 550.0
+offset_top = 250.0
+offset_right = 922.0
+offset_bottom = 337.0
+theme_override_font_sizes/font_size = 24
+text = "W A S D or arrows 
+to move and jump."
+horizontal_alignment = 1

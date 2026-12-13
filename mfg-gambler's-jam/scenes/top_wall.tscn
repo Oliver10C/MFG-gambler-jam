@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://ca2mb5rhfqy5d"]
+
+[ext_resource type="Texture2D" uid="uid://bor7s2b2f3rvr" path="res://sprites/extended bgs.png" id="1_tkg50"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hd2go"]
+atlas = ExtResource("1_tkg50")
+region = Rect2(0, 0, 460, 240)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dcxud"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hd2go")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="top_wall" type="Parallax2D" unique_id=266044343]
+repeat_size = Vector2(460, 240)
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=364152173]
+modulate = Color(0.7058824, 0.7058824, 0.7058824, 0.52156866)
+position = Vector2(230, 120)
+sprite_frames = SubResource("SpriteFrames_dcxud")

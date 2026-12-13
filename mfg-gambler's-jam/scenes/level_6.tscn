@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://bvxco5sje3trn" path="res://scenes/frank_the_crank.tscn" id="3_uwnnm"]
 [ext_resource type="PackedScene" uid="uid://c5w8psl5btxjh" path="res://scenes/saw.tscn" id="4_fidgd"]
 [ext_resource type="PackedScene" uid="uid://bv5c4qakttbe6" path="res://scenes/exit_door.tscn" id="5_isi3j"]
+[ext_resource type="PackedScene" uid="uid://dpxn6fiumt8yw" path="res://scenes/conveyor.tscn" id="6_6x5s0"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dcxud"]
 size = Vector2(110, 230)
@@ -919,5 +920,19 @@ position = Vector2(10550, 23950)
 
 [node name="saw293" parent="." unique_id=745026213 instance=ExtResource("4_fidgd")]
 position = Vector2(9550, 23950)
+
+[node name="conveyor" parent="." unique_id=2116445677 instance=ExtResource("6_6x5s0")]
+scroll_offset = Vector2(0, 20000)
+repeat_times = 19
+
+[node name="Label" type="Label" parent="." unique_id=1054753792]
+offset_left = 550.0
+offset_top = 250.0
+offset_right = 922.0
+offset_bottom = 337.0
+theme_override_font_sizes/font_size = 24
+text = "This is a hard one. 
+Remember, you can do this."
+horizontal_alignment = 1
 
 [connection signal="body_entered" from="crusher/crush_start" to="." method="_on_crush_start_body_entered"]

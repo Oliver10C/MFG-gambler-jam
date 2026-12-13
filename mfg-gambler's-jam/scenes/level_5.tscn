@@ -5,6 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://c5w8psl5btxjh" path="res://scenes/saw.tscn" id="3_e224s"]
 [ext_resource type="PackedScene" uid="uid://ursosgu6ssak" path="res://scenes/oil.tscn" id="5_cynta"]
 [ext_resource type="PackedScene" uid="uid://bv5c4qakttbe6" path="res://scenes/exit_door.tscn" id="5_tbt7t"]
+[ext_resource type="PackedScene" uid="uid://dpxn6fiumt8yw" path="res://scenes/conveyor.tscn" id="6_cynta"]
 
 [node name="level_5" type="Node2D" unique_id=1313850131]
 
@@ -122,3 +123,17 @@ position = Vector2(3850, 2350)
 
 [node name="saw12" parent="." unique_id=1180301060 instance=ExtResource("3_e224s")]
 position = Vector2(3450, 2650)
+
+[node name="conveyor" parent="." unique_id=2116445677 instance=ExtResource("6_cynta")]
+repeat_times = 7
+
+[node name="Label" type="Label" parent="." unique_id=1251680137]
+offset_left = 150.0
+offset_top = 350.0
+offset_right = 699.0
+offset_bottom = 437.0
+theme_override_font_sizes/font_size = 24
+text = "This one's a little easier, 
+just remember, your controls change on 
+walls or ceilings!"
+horizontal_alignment = 1

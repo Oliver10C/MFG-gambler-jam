@@ -2,9 +2,13 @@
 
 [ext_resource type="Texture2D" uid="uid://bnyawauiwlf3u" path="res://sprites/sawblade.png" id="1_k45r4"]
 [ext_resource type="Script" uid="uid://bx87m6hmbamy0" path="res://scripts/saw.gd" id="1_kprxg"]
+[ext_resource type="AudioStream" uid="uid://b8ub1b7htkac3" path="res://music and SFX/saw.mp3" id="3_846d5"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_6gei2"]
 radius = 39.5
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mb1uh"]
+radius = 210.1886
 
 [node name="saw" type="Area2D" unique_id=802881248]
 scale = Vector2(2, 2)
@@ -19,4 +23,17 @@ z_index = -1
 position = Vector2(75, 75)
 texture = ExtResource("1_k45r4")
 
+[node name="Saw" type="AudioStreamPlayer" parent="." unique_id=495288986]
+stream = ExtResource("3_846d5")
+volume_db = -20.89
+
+[node name="noise_area" type="Area2D" parent="." unique_id=547082286]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="noise_area" unique_id=250580750]
+position = Vector2(74.5, 77)
+shape = SubResource("CircleShape2D_mb1uh")
+
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_entered" from="noise_area" to="." method="_on_noise_area_body_entered"]
+[connection signal="body_exited" from="noise_area" to="." method="_on_noise_area_body_exited"]

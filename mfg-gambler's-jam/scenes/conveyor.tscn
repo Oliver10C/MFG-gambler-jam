@@ -1,0 +1,204 @@
+[gd_scene format=3 uid="uid://dpxn6fiumt8yw"]
+
+[ext_resource type="Texture2D" uid="uid://cnvj64r1b8sd2" path="res://sprites/oil factory-sheet.png" id="1_kqxj7"]
+[ext_resource type="Texture2D" uid="uid://bor7s2b2f3rvr" path="res://sprites/extended bgs.png" id="2_y326v"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y326v"]
+atlas = ExtResource("1_kqxj7")
+region = Rect2(0, 0, 460, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mfjcm"]
+atlas = ExtResource("1_kqxj7")
+region = Rect2(460, 0, 460, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_osxxb"]
+atlas = ExtResource("1_kqxj7")
+region = Rect2(920, 0, 460, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_54w8r"]
+atlas = ExtResource("1_kqxj7")
+region = Rect2(1380, 0, 460, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ruvuk"]
+atlas = ExtResource("1_kqxj7")
+region = Rect2(1840, 0, 460, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t4je2"]
+atlas = ExtResource("1_kqxj7")
+region = Rect2(2300, 0, 460, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_crbfm"]
+atlas = ExtResource("1_kqxj7")
+region = Rect2(2760, 0, 460, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1rfp0"]
+atlas = ExtResource("1_kqxj7")
+region = Rect2(3220, 0, 460, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_munfu"]
+atlas = ExtResource("1_kqxj7")
+region = Rect2(3680, 0, 460, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dsf5a"]
+atlas = ExtResource("1_kqxj7")
+region = Rect2(4140, 0, 460, 240)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mk6lv"]
+atlas = ExtResource("1_kqxj7")
+region = Rect2(4600, 0, 460, 240)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dcxud"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y326v")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mfjcm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_osxxb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_54w8r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ruvuk")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_t4je2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_crbfm")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1rfp0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_munfu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dsf5a")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mk6lv")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 18.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hd2go"]
+atlas = ExtResource("2_y326v")
+region = Rect2(0, 0, 460, 240)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mfjcm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hd2go")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6i4sa"]
+atlas = ExtResource("2_y326v")
+region = Rect2(460, 0, 460, 240)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mb1uh"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6i4sa")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="conveyor" type="Parallax2D" unique_id=2116445677]
+z_index = -10
+scale = Vector2(2.5, 2.5)
+repeat_size = Vector2(460, 0)
+
+[node name="anim" type="AnimatedSprite2D" parent="." unique_id=214271308]
+modulate = Color(0.7058824, 0.7058824, 0.7058824, 0.52156866)
+position = Vector2(229.99992, 120.00002)
+sprite_frames = SubResource("SpriteFrames_dcxud")
+autoplay = "default"
+frame_progress = 0.39751944
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=404350874]
+modulate = Color(0.7058824, 0.7058824, 0.7058824, 0.52156866)
+position = Vector2(230.4, -120.399994)
+sprite_frames = SubResource("SpriteFrames_mfjcm")
+
+[node name="AnimatedSprite2D3" type="AnimatedSprite2D" parent="." unique_id=2046337515]
+modulate = Color(0.7058824, 0.7058824, 0.7058824, 0.52156866)
+position = Vector2(229.99998, -600.8)
+sprite_frames = SubResource("SpriteFrames_mfjcm")
+
+[node name="AnimatedSprite2D4" type="AnimatedSprite2D" parent="." unique_id=610128154]
+modulate = Color(0.7058824, 0.7058824, 0.7058824, 0.52156866)
+position = Vector2(229.20001, -840.7999)
+sprite_frames = SubResource("SpriteFrames_mfjcm")
+
+[node name="AnimatedSprite2D5" type="AnimatedSprite2D" parent="." unique_id=696575482]
+modulate = Color(0.7058824, 0.7058824, 0.7058824, 0.52156866)
+position = Vector2(228.79997, -1080.8008)
+sprite_frames = SubResource("SpriteFrames_mfjcm")
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=1053035817]
+modulate = Color(0.7058824, 0.7058824, 0.7058824, 0.52156866)
+position = Vector2(230.40002, -360.79993)
+sprite_frames = SubResource("SpriteFrames_mfjcm")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=211806460]
+offset_left = -1.6000001
+offset_top = -14394.799
+offset_right = 459.19995
+offset_bottom = -1200.4004
+color = Color(0.23137255, 0.24705882, 0.2784314, 1)
+
+[node name="AnimatedSprite2D6" type="AnimatedSprite2D" parent="." unique_id=756777986]
+modulate = Color(0.7058824, 0.7058824, 0.7058824, 0.52156866)
+texture_repeat = 2
+position = Vector2(229.99997, 359.9999)
+scale = Vector2(0.99999994, 0.99999994)
+sprite_frames = SubResource("SpriteFrames_mb1uh")
+
+[node name="AnimatedSprite2D7" type="AnimatedSprite2D" parent="." unique_id=878499164]
+modulate = Color(0.7058824, 0.7058824, 0.7058824, 0.52156866)
+texture_repeat = 2
+position = Vector2(229.99995, 600)
+scale = Vector2(0.99999994, 0.99999994)
+sprite_frames = SubResource("SpriteFrames_mb1uh")
+
+[node name="AnimatedSprite2D8" type="AnimatedSprite2D" parent="." unique_id=904551031]
+modulate = Color(0.7058824, 0.7058824, 0.7058824, 0.52156866)
+texture_repeat = 2
+position = Vector2(230, 840)
+scale = Vector2(0.99999994, 0.99999994)
+sprite_frames = SubResource("SpriteFrames_mb1uh")
+
+[node name="AnimatedSprite2D9" type="AnimatedSprite2D" parent="." unique_id=955252356]
+modulate = Color(0.7058824, 0.7058824, 0.7058824, 0.52156866)
+texture_repeat = 2
+position = Vector2(230, 1080)
+scale = Vector2(0.99999994, 0.99999994)
+sprite_frames = SubResource("SpriteFrames_mb1uh")
+
+[node name="AnimatedSprite2D10" type="AnimatedSprite2D" parent="." unique_id=941155036]
+modulate = Color(0.7058824, 0.7058824, 0.7058824, 0.52156866)
+texture_repeat = 2
+position = Vector2(230, 1320)
+scale = Vector2(0.99999994, 0.99999994)
+sprite_frames = SubResource("SpriteFrames_mb1uh")
+
+[node name="ColorRect2" type="ColorRect" parent="." unique_id=2068151748]
+offset_top = 1440.0
+offset_right = 460.39996
+offset_bottom = 4669.1997
+color = Color(0.2, 0.19607843, 0.21176471, 1)

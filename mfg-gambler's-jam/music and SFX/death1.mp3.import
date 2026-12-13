@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://bseevbehb43rt"
+path="res://.godot/imported/death1.mp3-bf3a5a582ce6a96d115faeb0b35e6755.mp3str"
+
+[deps]
+
+source_file="res://music and SFX/death1.mp3"
+dest_files=["res://.godot/imported/death1.mp3-bf3a5a582ce6a96d115faeb0b35e6755.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4
